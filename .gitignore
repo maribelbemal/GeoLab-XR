@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Soluciones: solo en el Drive de la profesora, nunca en GitHub
+*soluciones*
+# Guías para el profesorado: solo en el Drive, nunca en GitHub
+*guia*

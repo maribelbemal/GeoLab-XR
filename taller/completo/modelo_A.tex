@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\makeatletter\def\input@path{{../}}\makeatother   % xredu.sty está en la carpeta taller
+\usepackage{xredu}
+\cabecera{Curvas y superficies en realidad mixta · Modelo A}
+\renewcommand{\respuesta}[1][2.2cm]{\par\noindent\rule{0pt}{\dimexpr #1*15/10\relax}\par}
+\begin{document}
+\portadamodelo{A}
+\cajagrupo
+
+
+\section*{¿Qué vas a hacer y por qué?}
+En clase dibujamos curvas y superficies en la pizarra, que es plana, y casi todo lo que sabemos de ellas sale de \emph{calcular}: derivadas, gradientes, productos vectoriales, integrales. En este taller vas a dar un paso más: \textbf{calcular en papel y después ver en el espacio} lo que has calculado. Con unas gafas de realidad mixta y el visor \textbf{GeoLab XR}, la figura aparece sobre la mesa del aula; puedes rodearla, girarla, cortarla con planos y ver tus vectores, rectas y planos como objetos de colores.
+
+En cada actividad seguirás el mismo camino:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{Calcula} en papel lo que se pide.
+  \item \textbf{Predice} qué deberías ver antes de mirar.
+  \item \textbf{Comprueba} con GeoLab XR, en las gafas, el móvil o el ordenador.
+  \item \textbf{Explica} con tus palabras qué has visto y si coincide con tu cálculo.
+\end{enumerate}
+Porque entender la forma es tan importante como saber calcularla: cuando ves que el plano que has calculado toca la superficie justo en un punto, o que el vector tangente que te ha salido sigue de verdad la curva, el cálculo deja de ser una receta y pasa a tener sentido.
+
+
+\section*{Organización del taller}
+Trabajaréis en \textbf{grupos}, con \textbf{unas gafas por grupo}. Quien no lleve las gafas en ese momento sigue la actividad con su \textbf{móvil} (\menu{AR móvil}, con la figura sobre la mesa, o \menu{AR tarjeta}, sobre una tarjeta en la mano) o con el \textbf{ordenador} (vista en 3D). Así todo el grupo ve la figura a la vez.
+
+En las actividades verás dos iconos:\par\smallskip
+\begin{tabular}{@{}cl@{}}
+\papel & lo que tienes que hacer \textbf{a mano}, en papel;\\[6pt]
+\gafas & lo que compruebas \textbf{con GeoLab XR}: en las gafas, el ordenador o el móvil.\\
+\end{tabular}\par\smallskip
+Organizaos como prefiráis: repartid los cálculos, turnaos con las gafas y comentad lo que veis. Lo importante es que, al terminar, \textbf{el cuaderno tenga resueltas todas las actividades}.
+
+\begin{aviso}
+\textbf{Seguridad y bienestar.} Usa las gafas sentado o de pie sin desplazarte, con espacio libre a tu alrededor. No las lleves más de 10--15 minutos seguidos; si notas mareo o cansancio visual, quítatelas y descansa. Límpialas con las toallitas antes de pasarlas.
+\end{aviso}
+
+
+\section*{Guía rápida de GeoLab XR}
+\begin{minipage}[t]{0.70\linewidth}
+\textbf{GeoLab XR} es el \textbf{visor de curvas y superficies} que usarás en el taller: una página web que se abre en el navegador de las gafas, del móvil o del ordenador, sin instalar nada ni crear ninguna cuenta. Para cada curva o superficie tiene varias \textbf{herramientas} (rectas tangentes, plano tangente, triedro de Frenet, cortes\dots). Se abre en:
+\begin{center}\url{\appurlraw}\end{center}
+\textbf{Cada actividad tiene un código QR}: escanéalo con el móvil y se abre el objeto con la herramienta ya preparada. En la barra de la derecha del dibujo eliges dónde verlo: \menu{3D} (en la pantalla), \menu{Gafas} (realidad mixta en las Meta Quest), \menu{AR móvil} (sobre la mesa) o \menu{AR tarjeta} (sobre una tarjeta en la mano).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.26\linewidth}\centering
+\vspace{2pt}\qrcode[height=2.6cm]{\appurlraw}\par{\scriptsize Página de inicio}
+\end{minipage}
+
+\medskip
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\bfseries}p{4.1cm}X@{}}
+\toprule
+Dónde & Cómo se maneja\\\midrule
+Gafas & Gatillo sobre un botón: pulsarlo. Gatillo mantenido sobre la figura: girarla. Botón lateral de agarre: desplazarla. Joystick: girar o cambiar el tamaño. Botón A o X: traer el menú delante de ti.\\
+Móvil (\menu{AR móvil}) & Toca la mesa cuando aparezca el círculo para colocar la figura. Un dedo: girarla. Dos dedos: acercarla o alejarla. \menu{☰ Menú y herramientas} abre el menú.\\
+Móvil (\menu{AR tarjeta}) & Sostén la tarjeta delante de la cámara sin tapar el cuadrado negro: la figura aparece encima y se mueve con ella. \menu{Tamaño − / +} cambia su tamaño.\\
+Ordenador & Arrastra para girar, rueda para acercar, doble clic para elegir un punto.\\\bottomrule
+\end{tabularx}
+
+\textbf{Cómo se elige el objeto.} La portada tiene dos entradas, \menu{Curvas} y \menu{Superficies}. En cada una eliges el tipo en un cuadro con dos columnas, \menu{Implícitas} y \menu{Parametrizadas}; en curvas, \menu{En el plano} o \menu{En el espacio}; en superficies parametrizadas, \menu{General}, \menu{Revolución}, \menu{Traslación} o \menu{Regladas}. Escribe las fórmulas como en cualquier programa: \texttt{x\^{}2}, \texttt{2*x}, \texttt{sen(t)}, \texttt{cos(t)}, \texttt{exp(x)}, \texttt{log(x)}, \texttt{sqrt(x)}, \texttt{pi}.
+
+\textbf{Herramientas.} Cada objeto tiene las suyas: rectas tangente y normal, vector tangente y plano normal, triedro de Frenet con sus rectas y planos, longitud de la curva, plano de corte y familia de secciones, plano tangente y recta normal, curvas coordenadas y construcción de superficies. \menu{Comprobar mis cálculos} muestra las derivadas en general y su valor en el punto: \textbf{márcalo solo después de haber hecho tu cálculo}. Los ejes son \textcolor{xaxisx}{$x$ rojo}, \textcolor{xaxisy}{$y$ verde} y \textcolor{xaxisz}{$z$ azul}, con una marca en cada unidad.
+
+\newpage
+\section*{Actividades}
+
+
+\begin{tarea}{Actividad 1. Todas las cónicas dentro de un cono $\;x^2+y^2=z^2$}
+
+\papel\ \textbf{(a)} Corta el cono con el plano $z=m\,x+k$. Sustituye y simplifica hasta obtener una ecuación en $x$ e $y$:
+\respuesta[1.5cm]
+\papel\ \textbf{(b)} Completa la tabla \emph{antes} de mirar.
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|c|X|X|}
+\hline\rowcolor{xtealsoft}
+$m$ & $k$ & \textbf{Cónica predicha} & \textbf{Observada}\\\hline
+$0$ & $1$ & & \\\hline
+$0{,}5$ & $1$ & & \\\hline
+$1$ & $1$ & & \\\hline
+$2$ & $1$ & & \\\hline
+$0{,}5$ & $0$ & & \\\hline
+$2$ & $0$ & & \\\hline
+\end{tabularx}
+\end{center}
+\gafasqr{act=A1}{\menu{Superficies} $\to$ \menu{Implícitas}, ejemplo \menu{Cono}. Abre \menu{Plano de corte}, elige el plano $z=m\cdot x+k$ y ajusta $m$ y $k$. Rodea la figura para ver la sección.}
+
+\textbf{(c)} ¿Qué relación entre la pendiente $m$ del plano y la de las generatrices del cono decide si sale elipse, parábola o hipérbola? ¿Qué ocurre cuando el plano pasa por el vértice?
+\respuesta[1.8cm]
+\end{tarea}
+
+
+\begin{tarea}{Actividad 2. Una curva implícita en el plano: el folium de Descartes}
+
+Sea la curva $f(x,y)=x^3+y^3-3xy=0$, el \textbf{folium de Descartes}: una curva con un lazo en el primer cuadrante y una asíntota, la recta $x+y+1=0$.
+
+\papel\ \textbf{(a)} Comprueba que $P=\left(\tfrac32,\ \tfrac32\right)$ está en la curva. Calcula $\nabla f(x,y)$, $\nabla f(P)$ y las ecuaciones de las rectas tangente y normal en $P$.
+\respuesta[2.8cm]
+\gafasqr{act=A2}{\menu{Curvas} $\to$ \menu{Implícitas} $\to$ \menu{En el plano}. Escribe \texttt{x\^{}3+y\^{}3 = 3*x*y}. Abre \menu{Rectas tangente y normal}, actívalas y pon el punto en $(1{,}5;\ 1{,}5)$. Marca \menu{Comprobar mis cálculos}.}
+
+\papel\ \textbf{(b)} Calcula $\nabla f(0,0)$. Lleva el punto al origen: ¿qué indica GeoLab XR? ¿Qué forma tiene la curva cerca de ese punto? ¿Por qué no hay una única recta tangente?
+\respuesta[1.6cm]
+\end{tarea}
+
+
+\begin{tarea}{Actividad 3. Cortes de una cuádrica con planos: $x^2+y^2-z^2=1$}
+
+\papel\ \textbf{(a)} Sustituye cada plano en la ecuación, escribe la sección y di qué cónica es (o si es degenerada o vacía).
+\begin{center}
+\begin{tabularx}{\linewidth}{|c|X|X|}
+\hline\rowcolor{xtealsoft}
+\textbf{Plano} & \textbf{Ecuación de la sección} & \textbf{Cónica}\\\hline
+$z=0$ & & \\\hline
+$z=1$ & & \\\hline
+$x=0$ & & \\\hline
+$x=1$ & & \\\hline
+$x=\tfrac32$ & & \\\hline
+\end{tabularx}
+\end{center}
+\papel\ \textbf{(b)} Con las secciones $z=k$ (para cualquier $k$) y $x=k$, ¿qué cuádrica es?
+\respuesta[1.2cm]
+\gafasqr{act=A3}{\menu{Superficies} $\to$ \menu{Implícitas}. Escribe \texttt{x\^{}2+y\^{}2-z\^{}2 = 1}. Abre \menu{Plano de corte} y activa \menu{Familia de secciones}: verás nueve secciones a la vez, de azul ($k$ menor) a rojo ($k$ mayor). Cambia el tipo de plano a $x=k$ y mueve un plano suelto para comprobar cada fila.}
+
+\textbf{(c)} ¿Para qué planos sale una cónica degenerada? ¿Qué tienen de especial?
+\respuesta[1.4cm]
+\end{tarea}
+
+
+\begin{tarea}{Actividad 4. Plano tangente y recta normal a una superficie implícita}
+
+Sea la superficie $F(x,y,z)=\dfrac{x^2}{9}+\dfrac{y^2}{4}+z^2-1=0$, un \textbf{elipsoide} de semiejes 3, 2 y 1.
+
+\papel\ \textbf{(a)} Calcula $z_0>0$ para que $P=(2,\,1,\,z_0)$ esté en el elipsoide. Calcula $\nabla F(x,y,z)$, $\nabla F(P)$, el plano tangente y la recta normal en $P$.
+\respuesta[3.2cm]
+\gafasqr{act=A4}{\menu{Superficies} $\to$ \menu{Implícitas}. Escribe \texttt{x\^{}2/9+y\^{}2/4+z\^{}2 = 1}. Abre \menu{Plano tangente}, actívalo, pon $x_0=2$ e $y_0=1$ (GeoLab XR calcula $z_0$) y marca \menu{Recta normal por P}.}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{|l|X|X|}
+\hline\rowcolor{xtealsoft}
+ & \textbf{Tu cálculo} & \textbf{GeoLab XR}\\\hline
+$\nabla F(P)$ & & \\[4pt]\hline
+Plano tangente & & \\[4pt]\hline
+Recta normal & & \\[4pt]\hline
+\end{tabularx}
+\end{center}
+\textbf{(b)} Rodea la figura. ¿El plano toca la superficie solo en $P$ o la atraviesa?
+\respuesta[1.4cm]
+\end{tarea}
+
+
+\begin{tarea}{Actividad 5. Una curva en el espacio como intersección de dos superficies}
+
+Sea la curva intersección de la esfera de centro el origen y radio 2, $F(x,y,z)=x^2+y^2+z^2-4=0$, y el cilindro de radio 1 cuyo eje es la recta $x=1$, $y=0$, $G(x,y,z)=(x-1)^2+y^2-1=0$: la \textbf{curva de Viviani}.
+
+\papel\ \textbf{(a)} Comprueba que $P=(1,\,1,\,\sqrt2)$ está en las dos superficies. Calcula $\nabla F(x,y,z)$, $\nabla G(x,y,z)$, $\nabla F(P)$, $\nabla G(P)$, el vector tangente $\nabla F(P)\times\nabla G(P)$, la recta tangente y el plano normal en $P$.
+\respuesta[3.4cm]
+\gafasqr{act=A5}{\menu{Curvas} $\to$ \menu{Implícitas} $\to$ \menu{En el espacio}. Escribe las ecuaciones de las dos superficies. Abre \menu{Vector tangente y plano normal} y sitúa el punto en (1, 1 y 1,414). Verás $\nabla F$ en azul, $\nabla G$ en naranja y $\nabla F\times\nabla G$ en rosa.}
+
+\textbf{(b)} ¿Por qué el vector tangente tiene que ser perpendicular a $\nabla F$ y a $\nabla G$ a la vez?
+\respuesta[1.2cm]
+\textbf{(c)} Desmarca las superficies para ver la curva sola. ¿Qué forma tiene? ¿En qué punto se corta a sí misma?
+\respuesta[1.2cm]
+\end{tarea}
+
+
+\begin{tarea}{Actividad 6. Una curva parametrizada en el plano: la cicloide}
+\begin{nota}\small\textbf{Recordatorio: curvas en el plano $\mathbb{R}^2$.} Sea $\alpha(t)=(x(t),\,y(t))$, $t\in I$, una curva en el plano $\mathbb{R}^2$ y $t_0\in I$ con $\alpha^\prime(t_0)=(x^\prime(t_0),\,y^\prime(t_0))\neq(0,0)$. La \textbf{recta tangente} en $\alpha(t_0)$ es $(x,y)=\alpha(t_0)+\lambda\,\alpha^\prime(t_0)$ ($\lambda\in\mathbb{R}$) y el \textbf{vector tangente} es $\alpha^\prime(t_0)/\|\alpha^\prime(t_0)\|$. La \textbf{recta normal} es la recta que pasa por $\alpha(t_0)=(x_0,y_0)$ y es perpendicular a $\alpha^\prime(t_0)$: si $\alpha^\prime(t_0)=(a,b)$, su vector director es $(-b,\,a)$ y su ecuación es $a\,(x-x_0)+b\,(y-y_0)=0$.\end{nota}
+
+Sea $\alpha(t)=(t-\sin(t),\ 1-\cos(t))$, $t\in[0,\,4\pi]$. Es la \textbf{cicloide}: la curva que describe un punto de una circunferencia de radio 1 que rueda sin deslizar sobre el eje $x$ (en ese intervalo, dos vueltas de la rueda).
+
+\papel\ \textbf{(a)} Para $t_0=\pi/2$, calcula $\alpha(t_0)$, $\alpha^\prime(t_0)$, $\|\alpha^\prime(t_0)\|$ y las rectas tangente y normal en $\alpha(t_0)$.
+\respuesta[2.6cm]
+\papel\ \textbf{(b)} Calcula la longitud del primer arco de la cicloide, $t\in[0,\,2\pi]$. Usa que $1-\cos(t)=2\sin^2(t/2)$.
+\respuesta[2.4cm]
+\gafasqr{act=A6}{\menu{Curvas} $\to$ \menu{Parametrizadas} $\to$ \menu{En el plano}. Escribe $x(t)$ e $y(t)$ y el intervalo de $t$. Abre \menu{Rectas tangente y normal} y después \menu{Longitud de la curva} con $t_1=0$ y $t_2=2\pi$ (el tramo se resalta en amarillo).}
+
+\textbf{(c)} ¿En qué valores de $t$ se anula $\alpha^\prime(t)$? ¿Qué forma tiene la curva en esos puntos?
+\respuesta[1.4cm]
+\end{tarea}
+
+
+\begin{tarea}{Actividad 7. Triedro de Frenet y sus planos: una hélice}
+
+Sea $\alpha(t)=\left(2\cos(t),\ 2\sin(t),\ \tfrac t2\right)$, $t\in[0,\,4\pi]$: una \textbf{hélice circular} de radio 2 (dos vueltas).
+
+\papel\ \textbf{(a)} Para $t_0=\pi/2$, calcula $\alpha^\prime(t_0)$, $\alpha^{\prime\prime}(t_0)$ y $\alpha^{\prime\prime\prime}(t_0)$ y, con ellos, $\mathbf T(t_0)$, $\mathbf N(t_0)$, $\mathbf B(t_0)$, la curvatura $\kappa(t_0)$ y la torsión $\tau(t_0)$.
+\respuesta[2.8cm]
+\papel\ \textbf{(b)} Escribe las ecuaciones de los planos osculador, normal y rectificante en $\alpha(t_0)$.
+\begin{center}
+\begin{tabularx}{\linewidth}{|l|X|X|}
+\hline\rowcolor{xtealsoft}
+ & \textbf{Tu cálculo} & \textbf{GeoLab XR}\\\hline
+\vecT, \ \vecN, \ \vecB & & \\[10pt]\hline
+$\kappa$ \ y \ $\tau$ & & \\[4pt]\hline
+Plano osculador & & \\[4pt]\hline
+Plano normal & & \\[4pt]\hline
+Plano rectificante & & \\[4pt]\hline
+\end{tabularx}
+\end{center}
+\gafasqr{act=A7}{\menu{Curvas} $\to$ \menu{Parametrizadas} $\to$ \menu{En el espacio}. Escribe $x(t)$, $y(t)$, $z(t)$ y el intervalo de $t$. Abre \menu{Triedro de Frenet, κ y τ}, lleva el punto a $t=\pi/2$ y, en \menu{Rectas y planos del triedro}, activa los tres planos.}
+
+\textbf{(c)} ¿Cambian $\kappa$ y $\tau$ al recorrer la curva? ¿Hacia dónde apunta siempre \vecN?
+\respuesta[1.4cm]
+\papel\ \textbf{(d)} Calcula la longitud de una vuelta de la hélice, $t\in[0,\,2\pi]$. Compruébala con \menu{Longitud de la curva}.
+\respuesta[1.4cm]
+\end{tarea}
+
+
+\begin{tarea}{Actividad 8. Una superficie parametrizada: la esfera}
+
+Sea la esfera de centro el origen y radio 2, parametrizada por \[\varphi(u,v)=(2\sin(u)\cos(v),\ 2\sin(u)\sin(v),\ 2\cos(u)),\qquad u\in[0,\pi],\ v\in[0,2\pi],\] y sea $P=\left(\tfrac{\sqrt6}2,\ \tfrac{\sqrt6}2,\ 1\right)$.
+
+\papel\ \textbf{(a)} Comprueba que $P$ está en la superficie y halla $(u_0,v_0)$ tales que $\varphi(u_0,v_0)=P$.
+\respuesta[1.2cm]
+\papel\ \textbf{(b)} Calcula $\varphi_u(u,v)$, $\varphi_v(u,v)$ y $(\varphi_u\times\varphi_v)(u_0,v_0)$, y con ellos el plano tangente y la recta normal en $P$.
+\respuesta[2.4cm]
+\gafasqr{act=A8}{\menu{Superficies} $\to$ \menu{Parametrizadas} $\to$ \menu{General}. Escribe $\varphi(u,v)$ y los intervalos. Abre \menu{Plano tangente}, sitúa el punto y marca \menu{Curvas coordenadas} y \menu{Recta normal por P}. La curva $v=v_0$ sale en naranja y $u=u_0$ en rosa.}
+
+\textbf{(c)} ¿Qué curvas de la esfera son $u=u_0$ y $v=v_0$? (piensa en la Tierra) ¿Por qué $\varphi_u$ y $\varphi_v$ son tangentes a ellas?
+\respuesta[1.1cm]
+\papel\ \textbf{(d)} Calcula el elemento de área $\|(\varphi_u\times\varphi_v)(u,v)\|$ y, con él, el área de la esfera.
+\respuesta[1.2cm]
+\textbf{(e)} Lleva $u_0$ a $0$ (el polo norte) y calcula ahí $\varphi_u\times\varphi_v$. ¿Qué indica GeoLab XR? Es un problema de la parametrización, no de la esfera: la esfera sí tiene plano tangente en el polo, $z=2$. ¿Por qué?
+\respuesta[1.2cm]
+\end{tarea}
+
+
+\begin{tarea}{Actividad 9. Una superficie de traslación}
+
+Determina la superficie de traslación que se obtiene al deslizar la parábola
+\[\left\{\begin{aligned}&z=-y^2,\\&x=0,\end{aligned}\right.\qquad\text{a lo largo de la parábola}\qquad \left\{\begin{aligned}&z=x^2,\\&y=0.\end{aligned}\right.\]
+Parametrizamos las dos parábolas como $\alpha(u)=(0,\ u,\ -u^2)$ y $\beta(v)=(v,\ 0,\ v^2)$, con $u,v\in[-1{,}5;\ 1{,}5]$.
+
+\papel\ \textbf{(a)} Calcula su punto de corte $P_0$, la parametrización $\varphi(u,v)=\alpha(u)+\beta(v)-P_0$ y una ecuación implícita de la superficie. ¿Qué superficie es?
+\respuesta[2.6cm]
+\papel\ \textbf{(b)} Calcula $\varphi_u(u,v)$, $\varphi_v(u,v)$, $(\varphi_u\times\varphi_v)(u,v)$ y el plano tangente en el punto $\varphi(1,1)$.
+\respuesta[2cm]
+\gafasqr{act=A9}{\menu{Superficies} $\to$ \menu{Parametrizadas} $\to$ \menu{Traslación}. Escribe $\alpha$ y $\beta$. Abre \menu{Construcción} y pulsa \menu{▶ Generar la superficie}: verás cómo se desplaza una curva a lo largo de la otra, y GeoLab XR muestra $P_0$ y $\varphi(u,v)$. Abre \menu{Plano tangente} para comprobar (b).}
+
+\textbf{(c)} ¿Por qué se llama superficie \emph{de traslación}? Explícalo con lo que has visto en la construcción.
+\respuesta[1.2cm]
+\end{tarea}
+
+
+\begin{tarea}{Actividad 10. Una superficie de revolución: el toro}
+
+Consideramos la circunferencia
+\[\left\{\begin{aligned}&(x-2)^2+z^2=1,\\&y=0,\end{aligned}\right.\]
+que está en el plano $XZ$, y la giramos alrededor del eje $z$. La parametrizamos como $\alpha(u)=(2+\cos(u),\ 0,\ \sin(u))$, $u\in[0,2\pi]$.
+
+\papel\ \textbf{(a)} Escribe la parametrización $\varphi(u,v)$ de la superficie de revolución, con $v\in[0,2\pi]$ el ángulo de giro, y una ecuación implícita de la superficie.
+\respuesta[2cm]
+\papel\ \textbf{(b)} Calcula $\varphi_u(u,v)$, $\varphi_v(u,v)$, $(\varphi_u\times\varphi_v)(u,v)$ y el plano tangente en el punto $\varphi\left(\tfrac\pi2,\ \tfrac\pi4\right)$.
+\respuesta[2.2cm]
+\gafasqr{act=A10}{\menu{Superficies} $\to$ \menu{Parametrizadas} $\to$ \menu{Revolución}. Escribe $x(u)$ y $z(u)$ de la curva que gira y el intervalo de $u$. Abre \menu{Construcción} y pulsa \menu{▶ Generar la superficie} para verla girar. Abre \menu{Plano tangente} para comprobar (b).}
+
+\textbf{(c)} ¿En qué puntos es vertical la normal? ¿Cómo es allí el plano tangente?
+\respuesta[1.4cm]
+\end{tarea}
+
+
+\begin{tarea}{Actividad 11. Una superficie reglada: el hiperboloide de una hoja}
+
+Halla una parametrización de la superficie reglada cuya directriz es la circunferencia
+\[\left\{\begin{aligned}&x^2+y^2=1,\\&z=0,\end{aligned}\right.\]
+y cuya generatriz por el punto $(\cos(u),\ \sin(u),\ 0)$ tiene la dirección $g(u)=(-\sin(u),\ \cos(u),\ 1)$. Parametrizamos la directriz como $\alpha(u)=(\cos(u),\ \sin(u),\ 0)$, $u\in[0,2\pi]$, y tomamos $v\in[-1{,}5;\ 1{,}5]$.
+
+\papel\ \textbf{(a)} Escribe $\varphi(u,v)=\alpha(u)+v\,g(u)$ y comprueba que sus puntos cumplen $x^2+y^2-z^2=1$.
+\respuesta[2cm]
+\papel\ \textbf{(b)} Repite el apartado (a) con la dirección $\tilde g(u)=(\sin(u),\ -\cos(u),\ 1)$: escribe $\psi(u,v)=\alpha(u)+v\,\tilde g(u)$ y comprueba que es la misma superficie. Hay, por tanto, \textbf{dos sistemas de generatrices}.
+\respuesta[2cm]
+\gafasqr{act=A11}{\menu{Superficies} $\to$ \menu{Parametrizadas} $\to$ \menu{Regladas}. Escribe $\alpha$ y $g$, abre \menu{Construcción} y pulsa \menu{▶ Generar la superficie}. Después cambia $g$ por $\tilde g$ y vuelve a generarla: ¿sale la misma superficie? Abre \menu{Plano tangente} para comprobar (c).}
+
+\papel\ \textbf{(c)} Halla las dos generatrices (una de cada sistema) que pasan por el punto $(1,0,0)$. Calcula $\varphi_u(u,v)$, $\varphi_v(u,v)$ y $\varphi_u\times\varphi_v$ en ese punto, y comprueba que las dos generatrices están contenidas en el plano tangente.
+\respuesta[2cm]
+\end{tarea}
+
+
+\section*{Para terminar}
+\begin{tarea}{Reflexión del grupo}
+\begin{enumerate}[leftmargin=1.4em]
+  \item ¿Qué resultado os sorprendió al verlo en el espacio, aunque lo hubierais calculado bien?
+  \item ¿En qué actividad os ayudó más ver la figura? ¿En cuál no aportó mucho?
+\end{enumerate}
+\respuesta[2.6cm]
+\end{tarea}
+\licencia
+\end{document}
